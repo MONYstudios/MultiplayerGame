@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -51,6 +52,9 @@ public class Health : NetworkBehaviour
         {
             Debug.Log("You died!");
             showDeathScreenClientRpc();
+            mainCam.enabled = false;
+            animationCamera.enabled = true;
+            animationCamera.gameObject.SetActive(true);
             return;
         }
         Debug.Log(health.Value);
@@ -100,7 +104,6 @@ public class Health : NetworkBehaviour
 
         GetComponent<Playermovment>().togglePlayerMovement();
         deathScreen.gameObject.SetActive(true);
-        
     }
 
     public void respawn()
@@ -109,11 +112,8 @@ public class Health : NetworkBehaviour
         
         health.Value = 100;
         vignette.intensity.value = 0f;
-        
-        foreach (ParticleSystem particleSystem in particleSystems)
-        {
-            particleSystem.Play();
-        }
+
+        StartCoroutine(particleSystem());
         deathScreen.gameObject.SetActive(false);
         animator.gameObject.SetActive(true);
 
@@ -125,12 +125,29 @@ public class Health : NetworkBehaviour
         GetComponent<Playermovment>().togglePlayerMovement();
     }
 
+    private IEnumerator particleSystem()
+    {
+        // Wartet damit Animation durchläuft und ein flüssiger übergang somit entsteht
+        yield return new WaitForSeconds(0.45f);
+
+        // Startet alle Particle-Systems
+        foreach (ParticleSystem particleSystem in particleSystems)
+            particleSystem.Play();
+        
+        yield return new WaitForSeconds(2.2f);
+
+        // Stopt alle Particle-Systems
+        foreach (ParticleSystem particleSystem in particleSystems)
+            particleSystem.Stop();
+
+        yield return new WaitForSeconds(1);
+        StopAllCoroutines();
+    }
     public void OnRespawnAnimationFinished()
     {
         animator.gameObject.SetActive(false);
 
         mainCam.enabled = true;
         animationCamera.enabled = false;
-        
     }
 }
