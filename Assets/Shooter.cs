@@ -6,6 +6,10 @@ public class Shooter : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            GetComponent<Health>().takeDamage(20);
+        }
 
         if (Input.GetMouseButtonDown(0))
         {
