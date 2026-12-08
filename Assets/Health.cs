@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -13,30 +14,29 @@ public class Health : NetworkBehaviour
     [SerializeField] private Slider slider;
     public Volume volume;
     private Vignette vignette;
+    [SerializeField] private Animator animator;
+    [SerializeField] private ParticleSystem[] particleSystems;
+    [SerializeField] private Camera animationCamera;
+    [SerializeField] private Camera mainCam;
     public override void OnNetworkSpawn()
     {
-        
         health.OnValueChanged += updateHealth;
 
-        healthText.text = health.Value.ToString();
         volume.profile.TryGet(out vignette);
+        animationCamera.enabled = false;
+
 
         if (IsServer)
             health.Value = 100;
-        
-    }
 
-    private void updateSlider()
-    {
-        slider.value = health.Value;
-        float vignetteValue = health.Value / 100f;
-        vignette.intensity.value = 1f - vignetteValue;
-        
+        reloadUI();
+        disableUI();
     }
 
     public override void OnNetworkDespawn()
     {
         health.OnValueChanged -= updateHealth;
+        deathScreen.gameObject.SetActive(false);
     }
 
     public void takeDamage(int damage)
@@ -44,13 +44,12 @@ public class Health : NetworkBehaviour
         if (!IsServer) return;
         if (health.Value <= 0) return;
 
-        int oldHealth = health.Value;
         health.Value -= damage;
         updateHealth(health.Value, health.Value);
 
         if (health.Value <= 0)
         {
-            Debug.Log("Du bist gestorben!");
+            Debug.Log("You died!");
             showDeathScreenClientRpc();
             return;
         }
@@ -61,19 +60,77 @@ public class Health : NetworkBehaviour
     {
         healthText.text = newInt.ToString();
         if (newInt == 0)
-            healthText.text = "☠️";
-        updateSlider();
+        {
+            healthText.text = "You died!";
+        }
+
+        updateUI();
             
         Debug.Log("Updated!");
     }
 
-    
+    private void disableUI()
+    {
+        // Currently pretty empty but it will make sense for scaleability!
+        if (!deathScreen.gameObject.activeInHierarchy) return;
+        deathScreen.gameObject.SetActive(false);
+        Debug.LogError("Hey please make sure to disable the DeathScreen in the Player-Prefab!");
+    }
+
+    private void reloadUI()
+    {
+        slider.value = health.Value;
+        healthText.text = health.Value.ToString();
+    }
+    private void updateUI()
+    {
+        // Slider
+        slider.value = health.Value;
+
+        // Vignette
+        float vignetteValue = health.Value / 100f;
+        vignette.intensity.value = 1f - vignetteValue;
+    }
+
+
     [ClientRpc]
     private void showDeathScreenClientRpc()
     {
         if (!IsOwner) return;
 
-        GetComponent<Playermovment>().canWalk = false;
+        GetComponent<Playermovment>().togglePlayerMovement();
         deathScreen.gameObject.SetActive(true);
+        
+    }
+
+    public void respawn()
+    {
+        if (!IsOwner) return;
+        
+        health.Value = 100;
+        vignette.intensity.value = 0f;
+        
+        foreach (ParticleSystem particleSystem in particleSystems)
+        {
+            particleSystem.Play();
+        }
+        deathScreen.gameObject.SetActive(false);
+        animator.gameObject.SetActive(true);
+
+        animationCamera.enabled = true;
+        mainCam.enabled = false;
+        
+        animator.ResetTrigger("Respawn");
+        animator.SetTrigger("Respawn");
+        GetComponent<Playermovment>().togglePlayerMovement();
+    }
+
+    public void OnRespawnAnimationFinished()
+    {
+        animator.gameObject.SetActive(false);
+
+        mainCam.enabled = true;
+        animationCamera.enabled = false;
+        
     }
 }

@@ -122,4 +122,19 @@ public class Playermovment : NetworkBehaviour
 
         player.Move(horizontalMove * Time.deltaTime);
     }
+
+    public void togglePlayerMovement()
+    {
+        canWalk = !canWalk;
+        if (canWalk)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+    }
 }
