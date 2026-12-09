@@ -1,12 +1,19 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LobbyMenu : MonoBehaviour
 {
-    [SerializeField] private GameObject[] openedPanel;
-
+    [SerializeField] private List<GameObject> openedPanel;
+    [SerializeField] private GameObject lobbyPanel;
     void Start()
     {
         closeAllPanels();
+        if (lobbyPanel == null)
+        {
+            Debug.LogError("Hey the lobby-panel wasn't asigned!");
+            return;
+        }
+        lobbyPanel.SetActive(true);
     }
     public void quitApplication()
     {
@@ -14,17 +21,27 @@ public class LobbyMenu : MonoBehaviour
         Application.Quit();
     }
 
-    public void onPressCanva(GameObject canvaToOpen)
+    public void onPressOpenPanel(GameObject panelToOpen)
     {
-        closeAllPanels();
-        canvaToOpen.SetActive(true);
-    }
+        if (panelToOpen == null)
+        {
+            Debug.LogError("Given Panel wasn't found!");
+            return;
+        }
 
+        closeAllPanels();
+        openedPanel.Add(panelToOpen.gameObject);
+
+        panelToOpen.SetActive(true);
+    }
 
     private void closeAllPanels()
     {
+
         foreach (GameObject panel in openedPanel)
+        {
             panel.SetActive(false);
-        
+        }
+        openedPanel.Clear();            
     }
 }
