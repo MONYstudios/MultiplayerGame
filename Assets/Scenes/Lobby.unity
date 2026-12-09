@@ -1212,10 +1212,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1643368373}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -160.74}
-  m_SizeDelta: {x: 1000, y: 77.755}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -222}
+  m_SizeDelta: {x: -48, y: 77.755}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &762681358
 MonoBehaviour:
@@ -1237,7 +1237,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: My Game?
+  m_text: Hot Potato
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4fe9c6718f13c7b4488b039758d71965, type: 2}
   m_sharedMaterial: {fileID: 7899923198894699526, guid: 4fe9c6718f13c7b4488b039758d71965, type: 2}
