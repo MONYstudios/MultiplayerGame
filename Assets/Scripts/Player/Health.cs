@@ -26,7 +26,6 @@ public class Health : NetworkBehaviour
         volume.profile.TryGet(out vignette);
         animationCamera.enabled = false;
 
-
         if (IsServer)
             health.Value = 100;
 
@@ -117,7 +116,7 @@ public class Health : NetworkBehaviour
         
         animator.ResetTrigger("Respawn");
         animator.SetTrigger("Respawn");
-        
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }

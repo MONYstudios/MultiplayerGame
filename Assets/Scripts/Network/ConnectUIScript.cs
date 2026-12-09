@@ -2,6 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class ConnectUIScript : MonoBehaviour
 {
@@ -9,8 +10,20 @@ public class ConnectUIScript : MonoBehaviour
     [SerializeField] private Button clientButton;
     [SerializeField] private TMP_InputField inputField;
 
+    private bool checkForNullReference()
+    {
+        if (hostButton == null || clientButton == null || inputField == null)
+        {
+            Debug.LogError("Hey a very important element wasn't found or asigned, please make sure to connect them!");
+            return false;
+        }
+        return true;
+    }
     private void Start()
     {
+        if (!checkForNullReference())
+            return;
+        
         Debug.Log("InputField: " + inputField);
         Debug.Log("HostButton: " + hostButton);
         Debug.Log("ClientButton: " + clientButton);
@@ -27,6 +40,10 @@ public class ConnectUIScript : MonoBehaviour
 
         Debug.Log("Host gestartet: " + success);
 
+        NetworkManager.Singleton.SceneManager.LoadScene(
+            "SampleScene",
+            LoadSceneMode.Single
+        );
         disableAll();
     }
 
