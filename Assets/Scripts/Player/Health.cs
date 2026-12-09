@@ -50,7 +50,6 @@ public class Health : NetworkBehaviour
 
         if (health.Value <= 0)
         {
-            Debug.Log("You died!");
             showDeathScreenClientRpc();
             mainCam.enabled = false;
             animationCamera.enabled = true;
@@ -64,12 +63,8 @@ public class Health : NetworkBehaviour
     {
         healthText.text = newInt.ToString();
         if (newInt == 0)
-        {
-            healthText.text = "You died!";
-        }
-
+            healthText.text = "Dead";
         updateUI();
-            
         Debug.Log("Updated!");
     }
 
@@ -122,7 +117,9 @@ public class Health : NetworkBehaviour
         
         animator.ResetTrigger("Respawn");
         animator.SetTrigger("Respawn");
-        GetComponent<Playermovment>().togglePlayerMovement();
+        
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private IEnumerator particleSystem()
@@ -149,5 +146,6 @@ public class Health : NetworkBehaviour
 
         mainCam.enabled = true;
         animationCamera.enabled = false;
+        GetComponent<Playermovment>().togglePlayerMovement();
     }
 }

@@ -35,9 +35,9 @@ RectTransform:
   - {fileID: 2192493314516726288}
   m_Father: {fileID: 7527982094159887507}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 160, y: -259.05957}
   m_SizeDelta: {x: 320, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6456595263348186005
@@ -351,7 +351,7 @@ MonoBehaviour:
   canWalk: 1
   WalkSpeed: 2
   sprintSpeed: 3
-  jumpForce: 2
+  jumpForce: 6
   gravity: -9.81
   additionalSpeed: 1
   additionalJump: 0
@@ -3857,9 +3857,9 @@ RectTransform:
   - {fileID: 2785253000071990444}
   m_Father: {fileID: 7527982094159887507}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 160, y: -155.43575}
   m_SizeDelta: {x: 320, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2916705194036425153
@@ -6435,9 +6435,9 @@ RectTransform:
   - {fileID: 76302094892798550}
   m_Father: {fileID: 7527982094159887507}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 160, y: -51.811916}
   m_SizeDelta: {x: 320, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3990345530851057752
