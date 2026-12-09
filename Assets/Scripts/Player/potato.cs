@@ -6,23 +6,42 @@ using UnityEngine;
 public class Potato : NetworkBehaviour
 {
     [SerializeField] private NetworkVariable<bool> hasPotato = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
-   
+    [SerializeField] private TextMeshProUGUI potatoText;
     public override void OnNetworkSpawn()
     {
-        if (!IsServer) return;
-        hasPotato.Value = false;
+        if (IsServer)
+        {
+            hasPotato.Value = false;
+        }
+
+        hasPotato.OnValueChanged += OnPotatoChanged;
+        UpdatePotatoUI(hasPotato.Value);
     }
+
+    public override void OnNetworkDespawn()
+    {
+        hasPotato.OnValueChanged -= OnPotatoChanged;
+    }
+
+    private void OnPotatoChanged(bool oldValue, bool newValue)
+    {
+        UpdatePotatoUI(newValue);
+    }
+
+    private void UpdatePotatoUI(bool value)
+    {
+        if (potatoText == null) return;
+
+        potatoText.text = value ? "HOT POTATO!" : "...";
+    }
+
 
     public void SetPotato(bool value)
     {
         if (!IsServer) return;
         hasPotato.Value = value;
-        Debug.Log("potato erhalten!");
     }
-    public bool getHasPotato()
-    {
-        return hasPotato.Value;
-    }
+
 
     [ServerRpc]
     public void TransferPotatoServerRpc(ulong targetNetworkObject)
@@ -39,9 +58,7 @@ public class Potato : NetworkBehaviour
             return;
 
         hasPotato.Value = false;
-        Debug.Log("Potato abgeben!");
         target.hasPotato.Value = true;
-        
     }
 
     void Update()

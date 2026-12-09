@@ -16,12 +16,7 @@ public class PotatoManager : NetworkBehaviour
 
     void Start()
     {
-        qeueGame();
-    }
-
-    public void qeueGame()
-    {
-        GivePotato(0);
+        StartCoroutine(startGame());
     }
 
     private IEnumerator startGame()
