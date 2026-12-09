@@ -59,6 +59,7 @@ public class Potato : NetworkBehaviour
 
         hasPotato.Value = false;
         target.hasPotato.Value = true;
+        target.GetComponent<Health>().takeDamage(101);
     }
 
     void Update()

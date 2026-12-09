@@ -8,7 +8,6 @@ using UnityEngine.UI;
 
 public class Health : NetworkBehaviour
 {
-    [SerializeField] private NetworkVariable<bool> hasPotato = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     [SerializeField] private NetworkVariable<int> health = new NetworkVariable<int>(100, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     [SerializeField] private Canvas deathScreen;
     [SerializeField] private TextMeshProUGUI healthText;
@@ -59,10 +58,7 @@ public class Health : NetworkBehaviour
         Debug.Log(health.Value);
     }
 
-    public NetworkVariable<bool> getHasPotato()
-    {
-        return hasPotato;
-    }
+
 
 
     public void updateHealth(int old, int newInt)
