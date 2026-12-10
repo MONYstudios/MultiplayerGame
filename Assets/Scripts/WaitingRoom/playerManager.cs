@@ -5,6 +5,7 @@ using UnityEngine;
 public class playerManager : NetworkBehaviour
 {
     [SerializeField] private TextMeshProUGUI playerList;
+    
 
     public override void OnNetworkSpawn()
     {
@@ -24,8 +25,8 @@ public class playerManager : NetworkBehaviour
          foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
         {
             Debug.Log("- " + client.ClientId);
-            string myName = PlayerPrefs.GetString("PlayerName", "Player");
-            playerList.text += myName;
+            string userName = PlayerPrefs.GetString("PlayerName");
+            playerList.text += userName;
         }
     }
 }

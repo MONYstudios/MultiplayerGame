@@ -24,10 +24,6 @@ public class ConnectUIScript : MonoBehaviour
     {
         if (!checkForNullReference())
             return;
-        
-        Debug.Log("InputField: " + inputField);
-        Debug.Log("HostButton: " + hostButton);
-        Debug.Log("ClientButton: " + clientButton);
 
         hostButton.onClick.AddListener(HostButtonOnClick);
         clientButton.onClick.AddListener(ClientButtonOnClick);
@@ -39,8 +35,17 @@ public class ConnectUIScript : MonoBehaviour
 
         bool success = NetworkManager.Singleton.StartHost();
 
-        Debug.Log("Host gestartet: " + success);
-        NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single);
+        if (!success)
+        {
+            Debug.LogError("Host konnte nicht gestartet werden!");
+            return;
+        }
+
+        NetworkManager.Singleton.SceneManager.LoadScene(
+            sceneToLoad,
+            LoadSceneMode.Single
+        );
+
         disableAll();
     }
 
@@ -87,6 +92,5 @@ public class ConnectUIScript : MonoBehaviour
         hostButton.gameObject.SetActive(false);
         clientButton.gameObject.SetActive(false);
         inputField.gameObject.SetActive(false);
-        Debug.Log("UI-Objects deactivated!");
     }
 }
