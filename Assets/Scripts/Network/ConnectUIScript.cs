@@ -9,6 +9,7 @@ public class ConnectUIScript : MonoBehaviour
     [SerializeField] private Button hostButton;
     [SerializeField] private Button clientButton;
     [SerializeField] private TMP_InputField inputField;
+    [SerializeField] private string sceneToLoad = "WaitingRoom";
 
     private bool checkForNullReference()
     {
@@ -39,11 +40,7 @@ public class ConnectUIScript : MonoBehaviour
         bool success = NetworkManager.Singleton.StartHost();
 
         Debug.Log("Host gestartet: " + success);
-
-        NetworkManager.Singleton.SceneManager.LoadScene(
-            "SampleScene",
-            LoadSceneMode.Single
-        );
+        NetworkManager.Singleton.SceneManager.LoadScene(sceneToLoad, LoadSceneMode.Single);
         disableAll();
     }
 
@@ -52,9 +49,7 @@ public class ConnectUIScript : MonoBehaviour
         handleUsername();
 
         bool success = NetworkManager.Singleton.StartClient();
-
         Debug.Log("Client gestartet: " + success);
-
         disableAll();
     }
     private void handleUsername()
@@ -62,10 +57,31 @@ public class ConnectUIScript : MonoBehaviour
         string username = inputField.text.ToString();
         if (string.IsNullOrWhiteSpace(username))
         {
-            username = "Unknown-Player";
+            // TODO:
+            // Random Hash-Value statt gleichbleibender Name für alle Spieler
+            username = "Player-" + generateRandomName();
         }
-        PlayerPrefs.SetString("PlayerName",username);
+
+        // PlayerName ist der Variablen Name unterwelchem die Username Variable gespeichert wird
+        // z.B PlayerName = MONYtry
+        // Ich dokumentiere mir das hier damit ich bei der Implemetation des WaitingRooms mehr Übersicht behalte!
+        PlayerPrefs.SetString("PlayerName", username);
     }
+    private string generateRandomName()
+    {
+        string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        int lengthOfString = 5;
+
+        System.Random random = new System.Random();
+        
+        string userName = "";
+        for (int i = 0; i < lengthOfString; i++)
+            // Erstellt eine Random Zahl von 0 - länge von verfügbaren Zeichen!
+            userName += chars[random.Next(0, chars.Length)];
+
+        return userName;
+    }
+
     private void disableAll()
     {
         hostButton.gameObject.SetActive(false);

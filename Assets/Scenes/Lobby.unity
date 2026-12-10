@@ -3639,7 +3639,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1739526838}
-    PlayerPrefab: {fileID: 612365104582894504, guid: 27165581049da644ba37e4060cd4f12c, type: 3}
+    PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 3f441d23f596a5a459e89736f7dc5fdc, type: 2}
@@ -3680,6 +3680,7 @@ MonoBehaviour:
   hostButton: {fileID: 1944249765}
   clientButton: {fileID: 1265010196}
   inputField: {fileID: 1281471284}
+  sceneToLoad: WaitingRoom
 --- !u!1 &1746893825
 GameObject:
   m_ObjectHideFlags: 0
