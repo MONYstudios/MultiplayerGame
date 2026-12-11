@@ -215,9 +215,7 @@ GameObject:
   - component: {fileID: 1244438454826411030}
   - component: {fileID: 4797097285608103437}
   - component: {fileID: 1411912838065270502}
-  - component: {fileID: 5602417298907229216}
   - component: {fileID: 443211616449293710}
-  - component: {fileID: 1017034468217290238}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -468,19 +466,6 @@ MonoBehaviour:
   - {fileID: 8525258841342755287}
   animationCamera: {fileID: 7899658596178273966}
   mainCam: {fileID: 4952764331417408689}
---- !u!114 &5602417298907229216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612365104582894504}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb9a217aafc983d45a8aee091c78ee25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::test
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &443211616449293710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,7 +473,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 612365104582894504}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6029c2e5d6f706546b591484ee69c467, type: 3}
   m_Name: 
@@ -500,18 +485,6 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   potatoText: {fileID: 528848503517670257}
---- !u!114 &1017034468217290238
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612365104582894504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac935fb20aa3edb44abc3742cb95fff6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &649667746674276310
 GameObject:
   m_ObjectHideFlags: 0

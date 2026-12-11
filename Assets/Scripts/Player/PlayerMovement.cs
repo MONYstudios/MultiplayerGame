@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Playermovment : NetworkBehaviour
 {
@@ -66,6 +67,7 @@ public class Playermovment : NetworkBehaviour
     {
         if (!IsOwner) return;
         if (!canWalk) return;
+         
         CameraMovment();
         PlayerMovment();
     }
@@ -136,5 +138,13 @@ public class Playermovment : NetworkBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+    }
+    public void setCanWalk(bool value)
+    {
+        canWalk = value;
+    }
+    public bool getCanWalk()
+    {
+        return canWalk;
     }
 }
